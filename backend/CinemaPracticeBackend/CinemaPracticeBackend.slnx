@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Application/Application.csproj" />
+  <Project Path="CinemaPracticeBackend/CinemaPracticeBackend.csproj" />
+  <Project Path="Domain/Domain.csproj" />
+  <Project Path="Infraestucture/Infraestucture.csproj" />
+</Solution>

@@ -1,0 +1,11 @@
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Domain\bin\Debug\net10.0\Domain.deps.json
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Domain\bin\Debug\net10.0\Domain.dll
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Domain\bin\Debug\net10.0\Domain.pdb
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Domain\obj\Debug\net10.0\Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Domain\obj\Debug\net10.0\Domain.AssemblyInfoInputs.cache
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Domain\obj\Debug\net10.0\Domain.AssemblyInfo.cs
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Domain\obj\Debug\net10.0\Domain.csproj.CoreCompileInputs.cache
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Domain\obj\Debug\net10.0\Domain.dll
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Domain\obj\Debug\net10.0\refint\Domain.dll
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Domain\obj\Debug\net10.0\Domain.pdb
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Domain\obj\Debug\net10.0\ref\Domain.dll

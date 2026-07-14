@@ -1,0 +1,17 @@
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Infraestucture\bin\Debug\net10.0\Infraestucture.deps.json
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Infraestucture\bin\Debug\net10.0\Infraestucture.dll
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Infraestucture\bin\Debug\net10.0\Infraestucture.pdb
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Infraestucture\bin\Debug\net10.0\Application.dll
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Infraestucture\bin\Debug\net10.0\Domain.dll
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Infraestucture\bin\Debug\net10.0\Application.pdb
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Infraestucture\bin\Debug\net10.0\Domain.pdb
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Infraestucture\obj\Debug\net10.0\Infraestucture.csproj.AssemblyReference.cache
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Infraestucture\obj\Debug\net10.0\Infraestucture.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Infraestucture\obj\Debug\net10.0\Infraestucture.AssemblyInfoInputs.cache
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Infraestucture\obj\Debug\net10.0\Infraestucture.AssemblyInfo.cs
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Infraestucture\obj\Debug\net10.0\Infraestucture.csproj.CoreCompileInputs.cache
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Infraestucture\obj\Debug\net10.0\Infraest.2B83E2C4.Up2Date
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Infraestucture\obj\Debug\net10.0\Infraestucture.dll
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Infraestucture\obj\Debug\net10.0\refint\Infraestucture.dll
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Infraestucture\obj\Debug\net10.0\Infraestucture.pdb
+C:\Users\getsu\Documents\PracticaCinemaJabil\backend\CinemaPracticeBackend\Infraestucture\obj\Debug\net10.0\ref\Infraestucture.dll
