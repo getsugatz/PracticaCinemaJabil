@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { FaSave } from 'react-icons/fa';
 
 export default function MovieForm({ editData, directors, onSave, onCancel }) {
   const [title, setTitle] = useState('');
@@ -9,22 +10,20 @@ export default function MovieForm({ editData, directors, onSave, onCancel }) {
   const [durationHours, setDurationHours] = useState('2');
   const [durationMinutes, setDurationMinutes] = useState('15');
   
-  // 🔑 Guardamos el token con el nombre exacto de tu entidad: RowVer
   const [rowVer, setRowVer] = useState(null);
 
   useEffect(() => {
     if (editData) {
-      // Soportar variantes de mayúsculas/minúsculas que devuelva la API
+     
       setTitle(editData.name || editData.Name || '');
       setGenre(editData.genre || editData.Genre || '');
       
       const dId = editData.directorID ?? editData.directorId ?? editData.DirectorID;
       setDirectorId(dId || '');
       
-      // 🔑 Capturar el token de concurrencia exacto
+      
       setRowVer(editData.rowVer ?? editData.RowVer ?? null);
       
-      // Formatear Fecha
       const rawDate = editData.releaseDate ?? editData.ReleaseDate;
       if (rawDate && !rawDate.startsWith('0001-01-01')) {
         setReleaseYear(rawDate.substring(0, 10));
@@ -32,13 +31,12 @@ export default function MovieForm({ editData, directors, onSave, onCancel }) {
         setReleaseYear('');
       }
 
-      // ⏱️ Convertir el "RunningTime" (ej. 135 minutos) de la BD a Horas y Minutos para los selectores
-      const totalMinutes = editData.runningTime ?? editData.RunningTime ?? 120; // 120 min por defecto (2h)
+      const totalMinutes = editData.runningTime ?? editData.RunningTime ?? 120; 
       const hours = Math.floor(totalMinutes / 60);
       const minutes = totalMinutes % 60;
       
       setDurationHours(hours.toString());
-      // Ajustar minutos al formato de tus opciones ('00', '15', '30', '45') o aproximarlo
+
       const roundedMinutes = [0, 15, 30, 45].reduce((prev, curr) => 
         Math.abs(curr - minutes) < Math.abs(prev - minutes) ? curr : prev
       );
@@ -49,21 +47,20 @@ export default function MovieForm({ editData, directors, onSave, onCancel }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     
-// Cambia la línea de asignación del ID dentro de handleSubmit por esta:
+
 const currentMovieId = editData ? (editData.movieID ?? editData.id ?? 0) : 0;
     
-    // ⏱️ Convertir horas y minutos a minutos totales (entero) para "RunningTime"
+
     const totalMinutes = (parseInt(durationHours, 10) * 60) + parseInt(durationMinutes, 10);
 
-    // 💡 ENVIAR LAS PROPIEDADES CON EL CASING EXACTO DE TU ENTIDAD C#
     onSave({
-      movieID: currentMovieId,                // 👈 Mapea con public int MovieID
-      name: title,                            // 👈 Mapea con public string Name
-      genre: genre,                           // 👈 Mapea con public string Genre
-      releaseDate: releaseYear,               // 👈 Mapea con public DateTime ReleaseDate
-      runningTime: totalMinutes,              // 👈 Mapea con public int RunningTime (en minutos enteros)
-      directorID: parseInt(directorId, 10),   // 👈 Mapea con public int DirectorID
-      rowVer: rowVer                          // 👈 Mapea con public byte[] RowVer (Token de concurrencia)
+      movieID: currentMovieId,               
+      name: title,                            
+      genre: genre,                           
+      releaseDate: releaseYear,               
+      runningTime: totalMinutes,              
+      directorID: parseInt(directorId, 10),   
+      rowVer: rowVer                          
     });
   };
 
@@ -79,13 +76,11 @@ const currentMovieId = editData ? (editData.movieID ?? editData.id ?? 0) : 0;
       <form onSubmit={handleSubmit}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: '2rem', rowGap: '1.5rem' }}>
           
-          {/* Title */}
           <div className="form-group" style={{ display: 'flex', flexDirection: 'column' }}>
             <label style={{ fontWeight: 600, marginBottom: '0.5rem', fontSize: '0.9rem' }}>Title <span style={{ color: '#e63946' }}>*</span></label>
             <input type="text" className="form-control" required placeholder="Enter movie title" value={title} onChange={e => setTitle(e.target.value)} />
           </div>
 
-          {/* Director */}
           <div className="form-group" style={{ display: 'flex', flexDirection: 'column' }}>
             <label style={{ fontWeight: 600, marginBottom: '0.5rem', fontSize: '0.9rem' }}>Director <span style={{ color: '#e63946' }}>*</span></label>
             <select className="form-control" required value={directorId} onChange={e => setDirectorId(e.target.value)}>
@@ -99,7 +94,6 @@ const currentMovieId = editData ? (editData.movieID ?? editData.id ?? 0) : 0;
             </select>
           </div>
 
-          {/* Genre */}
           <div className="form-group" style={{ display: 'flex', flexDirection: 'column' }}>
             <label style={{ fontWeight: 600, marginBottom: '0.5rem', fontSize: '0.9rem' }}>Genre <span style={{ color: '#e63946' }}>*</span></label>
             <select className="form-control" required value={genre} onChange={e => setGenre(e.target.value)}>
@@ -113,13 +107,11 @@ const currentMovieId = editData ? (editData.movieID ?? editData.id ?? 0) : 0;
             </select>
           </div>
 
-          {/* Release Date */}
           <div className="form-group" style={{ display: 'flex', flexDirection: 'column' }}>
             <label style={{ fontWeight: 600, marginBottom: '0.5rem', fontSize: '0.9rem' }}>Release Date <span style={{ color: '#e63946' }}>*</span></label>
             <input type="date" className="form-control" required value={releaseYear} onChange={e => setReleaseYear(e.target.value)} />
           </div>
 
-          {/* Duration */}
           <div className="form-group" style={{ display: 'flex', flexDirection: 'column' }}>
             <label style={{ fontWeight: 600, marginBottom: '0.5rem', fontSize: '0.9rem' }}>Duration <span style={{ color: '#e63946' }}>*</span></label>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -135,7 +127,6 @@ const currentMovieId = editData ? (editData.movieID ?? editData.id ?? 0) : 0;
             </div>
           </div>
 
-          {/* Info Box */}
           <div style={{ background: 'rgba(59, 130, 246, 0.08)', border: '1px solid rgba(59, 130, 246, 0.2)', padding: '1rem 1.25rem', borderRadius: '10px', display: 'flex', alignItems: 'center', gap: '12px', alignSelf: 'end', height: 'fit-content' }}>
             <span style={{ fontSize: '1.25rem', color: '#3b82f6' }}>ℹ️</span>
             <p style={{ margin: 0, fontSize: '0.82rem', color: '#93c5fd', lineHeight: '1.4' }}>
@@ -145,10 +136,9 @@ const currentMovieId = editData ? (editData.movieID ?? editData.id ?? 0) : 0;
 
         </div>
 
-        {/* Buttons */}
         <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '3rem', borderTop: '1px solid var(--border)', paddingTop: '1.5rem' }}>
           <button type="button" className="btn btn-secondary" style={{ padding: '0.6rem 1.5rem', borderRadius: '8px', fontWeight: 600 }} onClick={onCancel}>Cancel</button>
-          <button type="submit" className="btn btn-primary" style={{ padding: '0.6rem 1.75rem', borderRadius: '8px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>💾 Save</button>
+          <button type="submit" className="btn btn-primary" style={{ padding: '0.6rem 1.75rem', borderRadius: '8px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}><FaSave size={24} color="dimgray" /> Save</button>
         </div>
       </form>
     </div>

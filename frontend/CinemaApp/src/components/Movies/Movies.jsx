@@ -1,19 +1,16 @@
 import React, { useState } from 'react';
-// 1. Importamos SweetAlert2
 import Swal from 'sweetalert2';
+import { FaUser, FaTrash, FaEdit } from 'react-icons/fa';
 
 export default function Movies({ movies, directors, onAddNew, onEdit, onDelete }) {
-  // Estados de Filtros
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedGenre, setSelectedGenre] = useState('');
   const [selectedDirector, setSelectedDirector] = useState('');
   const [selectedDate, setSelectedDate] = useState('');
 
-  // Estados de Paginación
   const [currentPage, setCurrentPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(5);
 
-  // --- 2. GÉNEROS DINÁMICOS (Extracción única de la BD/Props) ---
   const uniqueGenres = Array.from(
     new Set(
       movies
@@ -22,28 +19,25 @@ export default function Movies({ movies, directors, onAddNew, onEdit, onDelete }
     )
   ).sort();
 
-  // --- 3. ELIMINACIÓN CON SWEETALERT (Diseño adaptable al modo oscuro) ---
   const handleDeleteClick = async (movieId, movieName) => {
     const result = await Swal.fire({
       title: '¿Estás seguro?',
       text: `No podrás revertir la eliminación de "${movieName}".`,
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#ef4444', // Rojo para eliminar
-      cancelButtonColor: '#475569',   // Slate/Gris para cancelar
+      confirmButtonColor: '#ef4444', 
+      cancelButtonColor: '#475569',   
       confirmButtonText: 'Sí, eliminar',
       cancelButtonText: 'Cancelar',
-      background: '#1e293b',          // Fondo oscuro para que combine con tu CineApp
-      color: '#ffffff',               // Texto blanco
+      background: '#1e293b',          
+      color: '#ffffff',               
       iconColor: '#ef4444'
     });
 
     if (result.isConfirmed) {
       try {
-        // Ejecutamos la función de eliminar que viene de tus props
         await onDelete(movieId);
 
-        // Notificación de éxito
         Swal.fire({
           title: '¡Eliminado!',
           text: `La película "${movieName}" fue eliminada correctamente.`,
@@ -54,7 +48,6 @@ export default function Movies({ movies, directors, onAddNew, onEdit, onDelete }
           showConfirmButton: false
         });
       } catch (error) {
-        // Notificación en caso de error en el backend
         Swal.fire({
           title: 'Error',
           text: 'Ocurrió un problema al intentar eliminar el registro.',
@@ -66,7 +59,6 @@ export default function Movies({ movies, directors, onAddNew, onEdit, onDelete }
     }
   };
 
-  // --- FORMATEADORES ---
   const formatDuration = (totalMinutes) => {
     if (!totalMinutes) return '0h 00m';
     const hours = Math.floor(totalMinutes / 60);
@@ -86,7 +78,6 @@ export default function Movies({ movies, directors, onAddNew, onEdit, onDelete }
     });
   };
 
-  // --- LÓGICA DE FILTRADO ---
   const filteredMovies = movies.filter(movie => {
     const movieName = movie.name ?? movie.Name ?? '';
     const movieGenre = movie.genre ?? movie.Genre ?? '';
@@ -101,7 +92,6 @@ export default function Movies({ movies, directors, onAddNew, onEdit, onDelete }
     return matchesSearch && matchesGenre && matchesDirector && matchesDate;
   });
 
-  // --- LÓGICA DE PAGINACIÓN ---
   const indexOfLastRow = currentPage * rowsPerPage;
   const indexOfFirstRow = indexOfLastRow - rowsPerPage;
   const currentRows = filteredMovies.slice(indexOfFirstRow, indexOfLastRow);
@@ -118,7 +108,6 @@ export default function Movies({ movies, directors, onAddNew, onEdit, onDelete }
   return (
     <div style={{ padding: '2rem', color: '#ffffff' }}>
       
-      {/* HEADER (Mockup: Title & Add Button) */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
         <div>
           <h2 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 700 }}>Movies</h2>
@@ -129,7 +118,6 @@ export default function Movies({ movies, directors, onAddNew, onEdit, onDelete }
         </button>
       </div>
 
-      {/* FILTERS PANEL */}
       <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr auto', gap: '1rem', alignItems: 'end' }}>
           
@@ -138,7 +126,6 @@ export default function Movies({ movies, directors, onAddNew, onEdit, onDelete }
             <input type="text" className="form-control" placeholder="Search by title..." value={searchTerm} onChange={e => { setSearchTerm(e.target.value); setCurrentPage(1); }} />
           </div>
 
-          {/* Selector de género dinámico */}
           <div>
             <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#94a3b8', display: 'block', marginBottom: '0.4rem' }}>Genre</label>
             <select className="form-control" value={selectedGenre} onChange={e => { setSelectedGenre(e.target.value); setCurrentPage(1); }}>
@@ -177,7 +164,6 @@ export default function Movies({ movies, directors, onAddNew, onEdit, onDelete }
         </div>
       </div>
 
-      {/* MOVIES TABLE */}
       <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: '12px', overflow: 'hidden' }}>
         <table className="table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
           <thead>
@@ -212,11 +198,11 @@ export default function Movies({ movies, directors, onAddNew, onEdit, onDelete }
                     <td style={{ padding: '1rem', textAlign: 'center' }}>
                       <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
                         <button style={{ background: 'rgba(59, 130, 246, 0.1)', border: 'none', color: '#3b82f6', padding: '6px 10px', borderRadius: '6px', cursor: 'pointer' }} onClick={() => onEdit(movie)}>
-                          ✏️
+                          <FaEdit size={24} color="orange" />
                         </button>
-                        {/* Ahora llama a handleDeleteClick con SweetAlert */}
+
                         <button style={{ background: 'rgba(239, 68, 68, 0.1)', border: 'none', color: '#ef4444', padding: '6px 10px', borderRadius: '6px', cursor: 'pointer' }} onClick={() => handleDeleteClick(mId, mName)}>
-                          🗑️
+                          <FaTrash size={24} color="red" />
                         </button>
                       </div>
                     </td>
@@ -233,7 +219,6 @@ export default function Movies({ movies, directors, onAddNew, onEdit, onDelete }
           </tbody>
         </table>
 
-        {/* PAGINATION FOOTER */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1rem', borderTop: '1px solid var(--border)', background: 'rgba(0,0,0,0.05)', fontSize: '0.85rem', color: '#94a3b8' }}>
           <div>
             Showing {filteredMovies.length === 0 ? 0 : indexOfFirstRow + 1} to {Math.min(indexOfLastRow, filteredMovies.length)} of {filteredMovies.length} results

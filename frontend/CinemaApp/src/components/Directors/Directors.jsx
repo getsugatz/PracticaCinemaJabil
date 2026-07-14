@@ -1,18 +1,15 @@
 import React, { useState } from 'react';
 import Swal from 'sweetalert2';
+import { FaUser, FaTrash, FaEdit } from 'react-icons/fa';
 
 export default function Directors({ directors, onAddNew, onEdit, onDelete, onSave }) {
-  // Estados de Filtros (Mockup)
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedNationality, setSelectedNationality] = useState('');
   const [showFilters, setShowFilters] = useState(false);
 
-  // Estados de Paginación
   const [currentPage, setCurrentPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(5);
 
-  // --- FORMATEADORES ---
-  // Formatea la fecha de C# a MM/DD/YYYY para coincidir con el mockup (ej: "07/30/1970")
   const formatDate = (dateString) => {
     if (!dateString || dateString.startsWith('0001-01-01')) return 'N/A';
     const date = new Date(dateString);
@@ -25,7 +22,6 @@ export default function Directors({ directors, onAddNew, onEdit, onDelete, onSav
     });
   };
 
-  // Calcula la edad en tiempo real para mostrarla en la tabla
   const calculateAge = (birthdateString) => {
     if (!birthdateString || birthdateString.startsWith('0001-01-01')) return 'N/A';
     const birth = new Date(birthdateString);
@@ -38,7 +34,6 @@ export default function Directors({ directors, onAddNew, onEdit, onDelete, onSav
     return calculatedAge;
   };
 
-  // --- OBTENER NACIONALIDADES ÚNICAS DE LA BD ---
   const uniqueNationalities = Array.from(
     new Set(
       directors
@@ -47,7 +42,6 @@ export default function Directors({ directors, onAddNew, onEdit, onDelete, onSav
     )
   ).sort();
 
-  // --- FILTRADO EN TIEMPO REAL ---
   const filteredDirectors = directors.filter(director => {
     const fName = director.name ?? director.Name ?? '';
     const lName = director.lastName ?? director.LastName ?? '';
@@ -60,7 +54,6 @@ export default function Directors({ directors, onAddNew, onEdit, onDelete, onSav
     return matchesSearch && matchesNationality;
   });
 
-  // --- PAGINACIÓN ---
   const indexOfLastRow = currentPage * rowsPerPage;
   const indexOfFirstRow = indexOfLastRow - rowsPerPage;
   const currentRows = filteredDirectors.slice(indexOfFirstRow, indexOfLastRow);
@@ -72,7 +65,6 @@ export default function Directors({ directors, onAddNew, onEdit, onDelete, onSav
     setCurrentPage(1);
   };
 
-  // --- ELIMINAR CON SWEETALERT ---
   const handleDeleteClick = async (directorId, firstName, lastName) => {
     const fullName = `${firstName} ${lastName}`;
     const result = await Swal.fire({
@@ -113,7 +105,6 @@ export default function Directors({ directors, onAddNew, onEdit, onDelete, onSav
     }
   };
 
-  // --- TOGGLE INTERACTIVO "ACTIVE" (ISDELETED) ---
   const handleToggleActive = async (director) => {
     const dId = director.directorID ?? director.id ?? director.DirectorID;
     const currentIsDeleted = director.isDeleted ?? director.IsDeleted ?? false;
@@ -122,7 +113,7 @@ export default function Directors({ directors, onAddNew, onEdit, onDelete, onSav
       onSave({
         ...director,
         directorID: dId,
-        isDeleted: !currentIsDeleted // Invierte el estado de borrado suave
+        isDeleted: !currentIsDeleted 
       });
     }
   };
@@ -130,7 +121,6 @@ export default function Directors({ directors, onAddNew, onEdit, onDelete, onSav
   return (
     <div style={{ padding: '2rem', color: '#ffffff' }}>
       
-      {/* HEADER */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
         <div>
           <h2 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 700 }}>Directors</h2>
@@ -141,7 +131,6 @@ export default function Directors({ directors, onAddNew, onEdit, onDelete, onSav
         </button>
       </div>
 
-      {/* FILTERS PANEL */}
       <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr auto', gap: '1rem', alignItems: 'end' }}>
           
@@ -156,7 +145,6 @@ export default function Directors({ directors, onAddNew, onEdit, onDelete, onSav
             />
           </div>
 
-          {/* Toggle para mostrar filtros secundarios de nacionalidad */}
           <div style={{ display: 'flex', gap: '0.5rem' }}>
             <button 
               className="btn btn-secondary" 
@@ -188,7 +176,6 @@ export default function Directors({ directors, onAddNew, onEdit, onDelete, onSav
         )}
       </div>
 
-      {/* DIRECTORS TABLE */}
       <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: '12px', overflow: 'hidden' }}>
         <table className="table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
           <thead>
@@ -211,7 +198,7 @@ export default function Directors({ directors, onAddNew, onEdit, onDelete, onSav
                 const nat = director.nationality ?? director.Nationality;
                 const bdate = director.birthdate ?? director.Birthdate;
                 const isDeleted = director.isDeleted ?? director.IsDeleted ?? false;
-                const isActive = !isDeleted; // Active es el inverso de IsDeleted
+                const isActive = !isDeleted; 
 
                 return (
                   <tr key={dId} style={{ borderBottom: '1px solid var(--border)', transition: 'background 0.2s' }}>
@@ -221,7 +208,6 @@ export default function Directors({ directors, onAddNew, onEdit, onDelete, onSav
                     <td style={{ padding: '1rem', color: '#94a3b8' }}>{formatDate(bdate)}</td>
                     <td style={{ padding: '1rem', color: '#94a3b8' }}>{calculateAge(bdate)}</td>
                     
-                    {/* Switch Toggle de Active (Mockup) */}
                     <td style={{ padding: '1rem', textAlign: 'center' }}>
                       <label style={{ position: 'relative', display: 'inline-block', width: '40px', height: '20px', cursor: 'pointer' }}>
                         <input 
@@ -247,10 +233,10 @@ export default function Directors({ directors, onAddNew, onEdit, onDelete, onSav
                     <td style={{ padding: '1rem', textAlign: 'center' }}>
                       <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
                         <button style={{ background: 'rgba(59, 130, 246, 0.1)', border: 'none', color: '#3b82f6', padding: '6px 10px', borderRadius: '6px', cursor: 'pointer' }} onClick={() => onEdit(director)}>
-                          ✏️
+                          <FaEdit size={24} color="orange" />
                         </button>
                         <button style={{ background: 'rgba(239, 68, 68, 0.1)', border: 'none', color: '#ef4444', padding: '6px 10px', borderRadius: '6px', cursor: 'pointer' }} onClick={() => handleDeleteClick(dId, fName, lName)}>
-                          🗑️
+                          <FaTrash size={24} color="red" />
                         </button>
                       </div>
                     </td>
@@ -267,7 +253,6 @@ export default function Directors({ directors, onAddNew, onEdit, onDelete, onSav
           </tbody>
         </table>
 
-        {/* PAGINATION FOOTER */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1rem', borderTop: '1px solid var(--border)', background: 'rgba(0,0,0,0.05)', fontSize: '0.85rem', color: '#94a3b8' }}>
           <div>
             Showing {filteredDirectors.length === 0 ? 0 : indexOfFirstRow + 1} to {Math.min(indexOfLastRow, filteredDirectors.length)} of {filteredDirectors.length} results

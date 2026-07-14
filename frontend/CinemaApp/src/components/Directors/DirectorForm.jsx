@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { FaSave } from 'react-icons/fa';
 
 export default function DirectorForm({ editData, onSave, onCancel }) {
   const [firstName, setFirstName] = useState('');
@@ -6,10 +7,9 @@ export default function DirectorForm({ editData, onSave, onCancel }) {
   const [nationality, setNationality] = useState('');
   const [birthDate, setBirthDate] = useState('');
   const [age, setAge] = useState(0);
-  const [isActive, setIsActive] = useState(true); // Control de Borrado Suave (!IsDeleted)
+  const [isActive, setIsActive] = useState(true); 
   const [rowVer, setRowVer] = useState(null);
 
-  // Cargar datos en edición
   useEffect(() => {
     if (editData) {
       setFirstName(editData.name ?? editData.Name ?? '');
@@ -20,7 +20,6 @@ export default function DirectorForm({ editData, onSave, onCancel }) {
       const rawIsDeleted = editData.isDeleted ?? editData.IsDeleted ?? false;
       setIsActive(!rawIsDeleted);
 
-      // Limpieza segura de fecha para HTML5
       const rawDate = editData.birthdate ?? editData.Birthdate;
       if (rawDate && !rawDate.startsWith('0001-01-01')) {
         setBirthDate(rawDate.substring(0, 10));
@@ -30,7 +29,6 @@ export default function DirectorForm({ editData, onSave, onCancel }) {
     }
   }, [editData]);
 
-  // 🔥 EFECTO: Calcula la edad automáticamente al cambiar la fecha de nacimiento
   useEffect(() => {
     if (!birthDate) {
       setAge(0);
@@ -52,19 +50,17 @@ export default function DirectorForm({ editData, onSave, onCancel }) {
     
     const currentDirectorId = editData?.directorID ?? editData?.directorId ?? editData?.id;
 
-    // Enviar las propiedades con el casing idéntico de tu Entity en C#
     onSave({
       directorID: currentDirectorId,
       name: firstName,
       lastName: lastName,
       nationality: nationality,
-      birthdate: birthDate, // Mapea a public DateTime Birthdate
-      isDeleted: !isActive, // Mapea a public bool IsDeleted
-      rowVer: rowVer         // Concurrencia optimista
+      birthdate: birthDate, 
+      isDeleted: !isActive, 
+      rowVer: rowVer         
     });
   };
 
-  // Lista de nacionalidades comunes (Mockup: Dropdown)
   const nationalities = [
     'American', 'British', 'Canadian', 'Spanish', 
     'Mexican', 'French', 'Japanese', 'German', 'Italian'
@@ -80,7 +76,6 @@ export default function DirectorForm({ editData, onSave, onCancel }) {
       border: '1px solid var(--border)',
       boxShadow: '0 4px 20px rgba(0,0,0,0.15)'
     }}>
-      {/* Botón de cierre "X" (Mockup) */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
         <h2 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 700 }}>
           {editData ? 'Edit Director' : 'New Director'}
@@ -95,7 +90,6 @@ export default function DirectorForm({ editData, onSave, onCancel }) {
       </div>
 
       <form onSubmit={handleSubmit}>
-        {/* ESTRUCTURA DOS COLUMNAS */}
         <div style={{ 
           display: 'grid', 
           gridTemplateColumns: '1fr 1fr', 
@@ -103,7 +97,6 @@ export default function DirectorForm({ editData, onSave, onCancel }) {
           rowGap: '1.5rem' 
         }}>
           
-          {/* First Name */}
           <div className="form-group" style={{ display: 'flex', flexDirection: 'column' }}>
             <label style={{ fontWeight: 600, marginBottom: '0.5rem', fontSize: '0.9rem' }}>
               First Name <span style={{ color: '#e63946' }}>*</span>
@@ -118,7 +111,6 @@ export default function DirectorForm({ editData, onSave, onCancel }) {
             />
           </div>
 
-          {/* Last Name */}
           <div className="form-group" style={{ display: 'flex', flexDirection: 'column' }}>
             <label style={{ fontWeight: 600, marginBottom: '0.5rem', fontSize: '0.9rem' }}>
               Last Name <span style={{ color: '#e63946' }}>*</span>
@@ -133,7 +125,6 @@ export default function DirectorForm({ editData, onSave, onCancel }) {
             />
           </div>
 
-          {/* Nationality */}
           <div className="form-group" style={{ display: 'flex', flexDirection: 'column' }}>
             <label style={{ fontWeight: 600, marginBottom: '0.5rem', fontSize: '0.9rem' }}>
               Nationality <span style={{ color: '#e63946' }}>*</span>
@@ -151,7 +142,6 @@ export default function DirectorForm({ editData, onSave, onCancel }) {
             </select>
           </div>
 
-          {/* Birth Date */}
           <div className="form-group" style={{ display: 'flex', flexDirection: 'column' }}>
             <label style={{ fontWeight: 600, marginBottom: '0.5rem', fontSize: '0.9rem' }}>
               Birth Date <span style={{ color: '#e63946' }}>*</span>
@@ -165,7 +155,6 @@ export default function DirectorForm({ editData, onSave, onCancel }) {
             />
           </div>
 
-          {/* Active Switch Toggle (Mockup) */}
           <div className="form-group" style={{ display: 'flex', flexDirection: 'column' }}>
             <label style={{ fontWeight: 600, marginBottom: '0.5rem', fontSize: '0.9rem' }}>Active</label>
             <div style={{ display: 'flex', alignItems: 'center', height: '38px' }}>
@@ -191,7 +180,6 @@ export default function DirectorForm({ editData, onSave, onCancel }) {
             </div>
           </div>
 
-          {/* Card Info Box (Lado Derecho del Switch) */}
           <div style={{ 
             background: 'rgba(59, 130, 246, 0.08)', 
             border: '1px solid rgba(59, 130, 246, 0.2)', 
@@ -211,7 +199,6 @@ export default function DirectorForm({ editData, onSave, onCancel }) {
 
         </div>
 
-        {/* BOTONES ACCIÓN INFERIORES */}
         <div style={{ 
           display: 'flex', 
           gap: '1rem', 
@@ -240,7 +227,7 @@ export default function DirectorForm({ editData, onSave, onCancel }) {
               gap: '8px' 
             }}
           >
-            💾 Save
+            <FaSave size={24} color="dimgray" /> Save
           </button>
         </div>
       </form>

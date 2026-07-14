@@ -9,10 +9,8 @@ import Movies from './components/Movies/Movies';
 import Swal from 'sweetalert2';
 
 export default function App() {
-  // 🔑 Iniciamos la navegación limpia en 'home' para que el Dashboard sea la página de entrada
   const [view, setView] = useState('home'); 
   
-  // Inicializados siempre como arreglos para evitar que .filter() o .map() fallen
   const [directors, setDirectors] = useState([]);
   const [movies, setMovies] = useState([]);
   
@@ -47,7 +45,6 @@ export default function App() {
     loadMovies();
   }, []);
 
-  // Control de navegación simplificado desde la Sidebar
   const handleViewChange = (targetView) => {
     if (targetView === 'directors') setView('directors');
     else if (targetView === 'movies') setView('movies');
@@ -62,7 +59,7 @@ export default function App() {
 
       if (!isEdit) {
         directorData.directorID = 0;
-        directorData.rowVer = null; // 👈 Evita que el validador de la API truene al crear
+        directorData.rowVer = null; 
       }
 
       const url = isEdit ? `${DIRECTORS_API}/${id}` : DIRECTORS_API;
@@ -134,7 +131,7 @@ export default function App() {
 
       if (!isEdit) {
         movieData.movieID = 0;
-        movieData.rowVer = null; // 👈 Evita que el validador de la API truene al crear
+        movieData.rowVer = null;
         if (movieData.movieId) delete movieData.movieId;
       }
 
@@ -194,11 +191,9 @@ export default function App() {
 
   return (
     <div className="app-container">
-      {/* Tu sidebar original, dividiendo la ruta para iluminar correctamente la pestaña activa */}
       <Sidebar currentView={view.split('-')[0]} setView={handleViewChange} />
       
       <main className="main-content" >
-        {/* 🎬 SECCIÓN HOME (DASHBOARD) */}
         {view === 'home' && (
           <Home 
             moviesCount={movies.length} 
@@ -207,7 +202,6 @@ export default function App() {
           />
         )}
 
-        {/* SECCIÓN DIRECTORES */}
         {view === 'directors' && (
           <Directors
             directors={directors} 
@@ -225,7 +219,6 @@ export default function App() {
           />
         )}
 
-        {/* SECCIÓN PELÍCULAS */}
         {view === 'movies' && (
           <Movies 
             movies={movies} 

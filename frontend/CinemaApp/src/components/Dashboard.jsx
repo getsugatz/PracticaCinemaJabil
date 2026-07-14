@@ -9,7 +9,6 @@ const Dashboard = ({ setView, stats = { directors: 12, movies: 28 } }) => {
       boxSizing: 'border-box'
     }}>
       
-      {/* SECCIÓN BIENVENIDA */}
       <div style={{
         display: 'flex',
         justifyContent: 'between',
@@ -31,7 +30,6 @@ const Dashboard = ({ setView, stats = { directors: 12, movies: 28 } }) => {
           </p>
         </div>
 
-        {/* ILUSTRACIÓN SVG CON TAMAÑO CONFIGURADO FIJO (Evita el desfase gigante) */}
         <div style={{ width: '160px', height: '160px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%', opacity: 0.85 }}>
             <rect x="2" y="2" width="20" height="8" rx="2.18" ry="2.18" />
@@ -41,14 +39,14 @@ const Dashboard = ({ setView, stats = { directors: 12, movies: 28 } }) => {
         </div>
       </div>
 
-      {/* CONTENEDOR DE TARJETAS DE ESTADÍSTICAS */}
       <div style={{
         display: 'flex',
         gap: '24px',
         marginBottom: '40px',
         flexWrap: 'wrap'
       }}>
-        {/* Tarjeta Directores */}
+
+
         <div 
           onClick={() => setView('directors')}
           style={{
@@ -77,7 +75,6 @@ const Dashboard = ({ setView, stats = { directors: 12, movies: 28 } }) => {
           </div>
         </div>
 
-        {/* Tarjeta Películas */}
         <div 
           onClick={() => setView('movies')}
           style={{
@@ -107,7 +104,6 @@ const Dashboard = ({ setView, stats = { directors: 12, movies: 28 } }) => {
         </div>
       </div>
 
-      {/* SECCIÓN ACCIONES RÁPIDAS */}
       <div>
         <h2 style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '16px', color: '#ffffff' }}>Quick Actions</h2>
         <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>

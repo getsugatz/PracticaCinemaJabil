@@ -47,10 +47,8 @@ const Sidebar = ({ currentView, setView }) => {
       fontFamily: 'system-ui, -apple-system, sans-serif'
     }}>
       
-      {/* Sección Superior */}
       <div style={{ display: 'flex', flexDirection: 'column' }}>
         
-        {/* Logo CineApp */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '0 8px', marginBottom: '32px' }}>
           <div style={{
             backgroundColor: '#2563eb',
@@ -68,10 +66,9 @@ const Sidebar = ({ currentView, setView }) => {
               <path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm0 2v2h3L5 6H4zm5 0l2 2h3l-2-2H9zm7 0l2 2h3l-2-2h-3zM4 10v8h16v-8H4z" />
             </svg>
           </div>
-          <span style={{ fontSize: '20px', fontWeight: 'bold', color: '#ffffff', letterSpacing: '0.5px' }}>CineApp</span>
+          <span style={{ fontSize: '20px', fontWeight: 'bold', color: '#ffffff', letterSpacing: '0.5px' }}>Cinema Management</span>
         </div>
 
-        {/* Menú de Navegación */}
         <nav style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           {navItems.map((item) => {
             const isActive = currentView === item.id;
@@ -116,7 +113,6 @@ const Sidebar = ({ currentView, setView }) => {
         </nav>
       </div>
 
-      {/* Footer del Usuario */}
       <div style={{ borderTop: '1px solid #27293d', paddingTop: '16px' }}>
         <div style={{
           display: 'flex',
@@ -125,7 +121,6 @@ const Sidebar = ({ currentView, setView }) => {
           padding: '8px',
           borderRadius: '12px'
         }}>
-          {/* Avatar Círculo */}
           <div style={{
             width: '40px',
             height: '40px',
@@ -141,10 +136,8 @@ const Sidebar = ({ currentView, setView }) => {
           }}>
             DZ
           </div>
-          {/* Info del Admin */}
           <div style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-            <span style={{ fontSize: '14px', fontWeight: 'bold', color: '#ffffff', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>Daniel Zárate</span>
-            <span style={{ fontSize: '11px', color: '#64748b', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>daniel.zarate@cineapp.com</span>
+            <span style={{ fontSize: '14px', fontWeight: 'bold', color: '#ffffff', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>Admin</span>
           </div>
         </div>
       </div>
