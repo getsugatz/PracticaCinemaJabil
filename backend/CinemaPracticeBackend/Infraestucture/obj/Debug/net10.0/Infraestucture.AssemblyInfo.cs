@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Infraestucture")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+59598c8ef59d4316c9474754c0b402a4e25e610b")]
 [assembly: System.Reflection.AssemblyProductAttribute("Infraestucture")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Infraestucture")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
